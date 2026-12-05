@@ -1,0 +1,32 @@
+# Built programs and test output
+/guidehub
+/devstub
+*.test
+*.out
+
+# The pages: built from ui/ with `npm --prefix ui run build`
+/internal/web/static/app.js
+/internal/web/static/app.css
+/internal/web/static/*.woff2
+/internal/web/static/*.woff
+node_modules/
+
+# Data, databases and secrets never go into the repository
+/data/
+*.db
+*.db-*
+secret.key
+*.env
+.env.*
+!deploy/guidehub.env.example
+
+# Editors, tools and the system
+.idea/
+.vscode/
+.claude/
+.DS_Store
+*.log
+
+# Local agent guidance is not part of the repository
+AGENTS.md
+CLAUDE.md

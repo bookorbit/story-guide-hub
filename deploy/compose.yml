@@ -1,0 +1,49 @@
+# The story guide hub beside Nginx Proxy Manager. It publishes no port and sits on a network of its own
+# that only the proxy joins, at a fixed address the hub trusts. No other container can reach it, so
+# none can claim to be a visitor. See docs/DEPLOY.md.
+services:
+  guidehub:
+    image: ghcr.io/bookorbit/story-guide-hub:latest
+    container_name: guidehub
+    restart: unless-stopped
+    stop_grace_period: 35s
+    env_file: guidehub.env
+    environment:
+      GOMAXPROCS: "1"
+      GOMEMLIMIT: 200MiB
+    volumes:
+      - guidehub-data:/data
+    networks:
+      edge:
+        ipv4_address: 172.31.250.3
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    ulimits:
+      nofile: 4096
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+networks:
+  edge:
+    name: guidehub-edge
+    ipam:
+      config:
+        # .2 is Nginx Proxy Manager, .3 the hub. Pick another /29 if this one is taken on the host.
+        - subnet: 172.31.250.0/29
+
+volumes:
+  guidehub-data:

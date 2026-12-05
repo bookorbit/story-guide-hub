@@ -1,0 +1,13 @@
+.git
+.github
+data
+deploy
+docs
+*.db
+*.db-*
+guidehub
+devstub
+*.env
+ui/node_modules
+internal/web/static/app.js
+internal/web/static/app.css

@@ -1,0 +1,23 @@
+{{define "page"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if .Title}}{{.Title}} · {{end}}BookOrbit Guides</title>
+<meta name="description" content="Story guides for BookOrbit, shared by readers: who is who, where things happen and what each chapter tells, without spoilers.">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="{{static "app.css"}}">
+<link rel="icon" href="{{static "bookorbit-emerald.png"}}" type="image/png" sizes="72x72">
+<script src="{{static "app.js"}}" defer></script>
+{{if .Captcha}}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=hubCaptchaLoad" defer></script>{{end}}
+</head>
+<body>
+<div id="app" data-page="{{.JSON}}"></div>
+<noscript>
+<div class="noscript">
+{{if .Message}}<p>{{.Message}}</p>{{end}}
+<p>BookOrbit Guides needs JavaScript. Turn it on to continue.</p>
+</div>
+</noscript>
+</body>
+</html>{{end}}

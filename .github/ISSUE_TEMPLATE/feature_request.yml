@@ -1,0 +1,37 @@
+name: Feature Request
+description: Suggest a new feature or improvement for the story guide hub
+title: "[Feature] "
+labels: ["feature", "needs-triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What is the idea?
+      description: A clear description of the feature.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: The motivation behind the request.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else? (optional)
+      description: Mockups, examples, alternatives considered. The hub shows facts and counts only, never guide content, so ideas that need guide text on a page cannot be accepted.
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Want to help?
+      options:
+        - "Yes, I would like to implement this"
+        - "I can help test and give feedback"
+        - "Just sharing the idea"
+    validations:
+      required: true
