@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # The pages' script and stylesheet are the same for every platform, so they are built natively.
-FROM --platform=$BUILDPLATFORM node:22-alpine AS ui
+FROM --platform=$BUILDPLATFORM node:26-alpine AS ui
 WORKDIR /src/ui
 COPY ui/package.json ui/package-lock.json ./
 RUN npm ci
